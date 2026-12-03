@@ -7,7 +7,7 @@ fail() { printf '%s\n' "$*" >&2; exit 1; }
 mode=${1:-install}
 [[ $# -le 1 && "$mode" =~ ^(install|--yes|--check|--help)$ ]] || fail 'Use --check, --yes or --help.'
 if [[ "$mode" == --help ]]; then
-  echo 'Hatter 0.10.0: Linux/WSL x86_64 GNU, existing secure Node 22/24, user-only install.'
+  echo 'Hatter 0.10.1: Linux/WSL x86_64 GNU, existing secure Node 22/24, user-only install.'
   echo '--check verifies download and setup without installing. --yes accepts the printed installation plan.'
   exit 0
 fi
@@ -32,7 +32,7 @@ check_node_version() {
 check_node_version "$node" || fail 'Use Node 22.23.4+ or 24.22.1+ from the supported release line.'
 [[ ${HOME:-} == /* && "$HOME" != / && "$HOME" != *$'\n'* ]] || fail 'An absolute HOME is required.'
 [[ $(realpath -e -- "$HOME") == "$HOME" ]] || fail 'HOME must be a canonical directory.'
-version=0.10.0
+version=0.10.1
 base="$HOME/.local/share/hatter"
 target="$base/releases/$version"
 launcher="$HOME/.local/bin/hatter"
@@ -67,9 +67,9 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 url="https://github.com/hathq/hatter-releases/releases/download/v$version/hatter-linux-x86_64.tar.gz"
-curl -q --fail --show-error --silent --location --proto '=https' --proto-redir '=https' --noproxy '*' --connect-timeout 10 --max-time 120 --max-filesize 30094055 --output "$tmp/product.tar.gz" "$url"
-[[ $(stat -c %s -- "$tmp/product.tar.gz") == 30094055 ]] || fail 'Incomplete archive.'
-printf '%s  %s\n' '9a2a4ba6f87d90dff39521d1bf8ba79880cb02efa1036752d896689a09b0a2c2' "$tmp/product.tar.gz" | sha256sum --check --status || fail 'Archive hash mismatch.'
+curl -q --fail --show-error --silent --location --proto '=https' --proto-redir '=https' --noproxy '*' --connect-timeout 10 --max-time 120 --max-filesize 30091783 --output "$tmp/product.tar.gz" "$url"
+[[ $(stat -c %s -- "$tmp/product.tar.gz") == 30091783 ]] || fail 'Incomplete archive.'
+printf '%s  %s\n' '93031dac51fb9538d2fa069fb6042c5b1ef8dcc6ea945c90398d2ef598c04f85' "$tmp/product.tar.gz" | sha256sum --check --status || fail 'Archive hash mismatch.'
 mkdir "$tmp/product"
 timeout -k 5 30 tar --extract --gzip --no-same-owner --no-same-permissions --file "$tmp/product.tar.gz" --directory "$tmp/product"
 # Only the exact accepted archive can reach setup; setup --check does not start the product or create state.
