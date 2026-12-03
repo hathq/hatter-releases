@@ -1,0 +1,42 @@
+{
+  "schema": "hatter/public-release-assets/v1",
+  "version": "0.10.1",
+  "platform": "linux-x86_64-gnu",
+  "testedOperatingSystem": "Ubuntu 24.04 (WSL 2)",
+  "externalNodeMajors": [
+    22,
+    24
+  ],
+  "assets": {
+    "SHA256SUMS": {
+      "size": 181,
+      "sha256": "2646c366949443ff541d150e572a927959f3f10d03e4b2e6f10658a4d2b682ee"
+    },
+    "hatter-linux-x86_64.tar.gz": {
+      "size": 30091783,
+      "sha256": "93031dac51fb9538d2fa069fb6042c5b1ef8dcc6ea945c90398d2ef598c04f85"
+    },
+    "release-manifest.json": {
+      "size": 1930,
+      "sha256": "7eb472fa3ddd40bebb9ce4726d16ba3fe793df879a257e1fe0126a4341f95407"
+    }
+  },
+  "validation": {
+    "portableSetup": true,
+    "isolatedProductBrowserAndCli": true,
+    "catalogCandidateCount": 8,
+    "modifiedCatalogRefused": true,
+    "childProcessesReaped": true,
+    "productionRegistryAccepted": false,
+    "semanticBootstrapAccepted": false,
+    "externalHostEffectsAccepted": false
+  },
+  "components": {
+    "portableOwnerSource": "8c836b418af244ea583ce88060b8fd45609113ad",
+    "consoleBaselineSource": "00a7c6400e1b84bae51d4dc6f307187ca7a20e94",
+    "consoleBuildTree": "787e42f989826e650a5c805ac4655c756410b85d",
+    "consolePatchSha256": "1de432809708cc10d05789916c59b911ce4aa6ee916c47de37591e014253061f"
+  },
+  "licensing": "See archive original notices, corresponding covered-source archives and the expressly scoped binary-use terms; prior rights remain unchanged.",
+  "provenance": "This repository verifies and promotes accepted owner-built bytes. The Console was built from the recorded baseline plus the reviewed patch, not from the current main branch."
+}
