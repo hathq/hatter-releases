@@ -6,8 +6,9 @@ product source or its history.
 
 ## Availability
 
-Hatter 0.10.0 is available for Linux x86_64 (GNU), tested on Ubuntu 24.04 with
-Node 22 and 24. The archive includes the CLI, owner processes, Console and
+See the [latest stable release](https://github.com/hathq/hatter-releases/releases/latest)
+for the current version and its verified platforms. Hatter is distributed for Linux
+x86_64 (GNU), with an existing supported Node 22 or 24 installation. The archive includes the CLI, owner processes, Console and
 a version-bound shell installer. Node is installed separately. See the [setup guide](INSTALL.md)
 and each release's explicit validation scope; other platforms and live Registry
 synchronization are separate acceptance.

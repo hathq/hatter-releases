@@ -3,7 +3,7 @@
 The product website presents a version-pinned copyable shell command, not a
 `curl | sh` pipeline. The command downloads this repository's `install.sh` from
 an exact source commit, verifies its published SHA256, then runs it. The script
-pins the accepted v0.10.0 archive's exact size and SHA256 before extraction.
+pins the selected release archive's exact size and SHA256 before extraction.
 See [the product installation page](https://hatter.ihat.online/download).
 
 Requirements: Linux/WSL x86_64 GNU (tested on Ubuntu 24.04), a trusted existing
@@ -17,7 +17,7 @@ product directory and launcher location and requires typing `install`.
 `bash install.sh --check` verifies the same archive/setup without installation;
 `--yes` explicitly accepts the printed plan for unattended installation.
 
-Files are placed under `~/.local/share/hatter/releases/0.10.0` and the launcher is
+Files are placed under `~/.local/share/hatter/releases/<version>` and the launcher is
 `~/.local/bin/hatter`. Start using that absolute path, or `hatter` if your existing
 PATH already includes `~/.local/bin`. The installer does not edit shell files,
 register services, initialize user data, enroll credentials, grant permissions
@@ -38,12 +38,12 @@ configuration are not installed or modified by this package.
 
 Choose a release once from the [release page](https://github.com/hathq/hatter-releases/releases/latest).
 Download the archive, release-manifest.json and SHA256SUMS from that exact version.
-For example, the following selects version 0.10.0 explicitly:
+For example, the following selects version 0.10.1 explicitly:
 
 ```sh
-mkdir -m 700 hatter-download-v0.10.0
-cd hatter-download-v0.10.0
-release=v0.10.0
+mkdir -m 700 hatter-download-v0.10.1
+cd hatter-download-v0.10.1
+release=v0.10.1
 base="https://github.com/hathq/hatter-releases/releases/download/$release"
 for file in hatter-linux-x86_64.tar.gz release-manifest.json SHA256SUMS; do
   curl --fail --location --proto '=https' --tlsv1.2 --output "$file" "$base/$file"
@@ -83,11 +83,9 @@ are separate explicit choices; they are not seeded by extraction or setup.
 
 ## Acceptance and limitations
 
-This version passed portable setup and real isolated browser/CLI journeys on
-Node 22.23.3 and 24.15.0, including catalog display, altered-input refusal and
-cleanup of all five child processes. These are development tests, not proof of
-live Registry synchronization, semantic bootstrap, external HAT effects or every
-workflow. Follow the owner issues for those remaining acceptance gates.
+See the [notes for your exact release](https://github.com/hathq/hatter-releases/releases)
+for its validated scenarios, runtime versions and limitations. Local acceptance
+does not establish live Registry synchronization, semantic bootstrap, or external HAT effects.
 
 Keep the previously accepted directory for rollback. Select a new release in a
 new directory; do not mix component versions or modify an accepted generation.
