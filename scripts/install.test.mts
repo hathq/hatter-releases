@@ -29,7 +29,7 @@ for (const kind of ['symlink', 'shared', 'command', 'version'] as const) {
       if (kind === 'symlink') symlinkSync(tmpdir(), join(directory, '.local'))
       if (kind === 'shared') { mkdirSync(join(directory, '.local')); chmodSync(join(directory, '.local'), 0o777) }
       if (kind === 'command') { mkdirSync(join(directory, '.local/bin'), { recursive: true }); symlinkSync('/nonexistent', join(directory, '.local/bin/hatter')) }
-      if (kind === 'version') mkdirSync(join(directory, '.local/share/hatter/releases/0.10.0'), { recursive: true })
+      if (kind === 'version') mkdirSync(join(directory, '.local/share/hatter/releases/0.10.1'), { recursive: true })
       const result = run(directory, ['--check'])
       assert.notEqual(result.status, 0)
       assert.match(result.stderr, /Refusing symlink|shared directory|existing hatter|already exists/)
@@ -43,7 +43,7 @@ test('corrupt download is refused before extraction/setup', () => {
     // Test-only transport substitution in a temporary script; the shipped installer has no origin/hash override.
     const source = readFileSync(script, 'utf8').replace('PATH=/usr/bin:/bin', `PATH=${fixtures}:/usr/bin:/bin`)
     writeFileSync(join(fixtures, 'install.sh'), source)
-    writeFileSync(join(fixtures, 'curl'), '#!/bin/bash\nwhile [[ $# -gt 0 ]]; do if [[ "$1" == --output ]]; then truncate -s 30094055 "$2"; exit; fi; shift; done\n', { mode: 0o700 })
+    writeFileSync(join(fixtures, 'curl'), '#!/bin/bash\nwhile [[ $# -gt 0 ]]; do if [[ "$1" == --output ]]; then truncate -s 30091783 "$2"; exit; fi; shift; done\n', { mode: 0o700 })
     const result = run(directory, ['--yes'], join(fixtures, 'install.sh'))
     assert.notEqual(result.status, 0)
     assert.match(result.stderr, /hash mismatch/)
@@ -70,9 +70,9 @@ test('installs the official archive in an isolated HOME; restart/version and dup
     assert.match(readFileSync(launcher,'utf8'), /check_node_version.*HATTER_CONSOLE_NODE_EXECUTABLE/)
     const version = spawnSync(launcher, ['--version'], { env: { ...process.env, PATH: `${dirname(process.execPath)}:${process.env.PATH}`, HOME: directory }, encoding: 'utf8', timeout: 15_000 })
     assert.equal(version.status, 0, version.stderr)
-    assert.match(version.stdout, /0\.10\.0/)
+    assert.match(version.stdout, /0\.10\.1/)
     assert.notEqual(run(directory, ['--yes']).status, 0)
     assert.equal(existsSync(join(directory, '.hatter')), false)
-    assert.equal(existsSync(join(directory, '.local/share/hatter/releases/0.10.0/licenses')), true)
+    assert.equal(existsSync(join(directory, '.local/share/hatter/releases/0.10.1/licenses')), true)
   } finally { rmSync(directory, { recursive: true, force: true }) }
 })
